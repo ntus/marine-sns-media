@@ -1,0 +1,223 @@
+<!-- ntm-ui v0.2.7 head -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="ntm-ui-css">
+/* ntm-ui v0.2.7（2026-12-05）Webショップの新しい見た目の層：特選・分類別・釣種別・メーカー別・その他、取扱ジャンル、最近チェックした商品、スマホ対応 */
+:root{--ntm-ink:#2d3b35;--ntm-dark:#151515;--ntm-line:#d8dcd9;--ntm-sub:#666;--ntm-accent:#c8641e}
+/* 左：見出し */
+#leftContents .ntm-h::before,#leftContents .ntm-h::after{content:none!important;display:none!important}
+#leftContents .ntm-h{font-size:15px!important;margin:18px 0 8px!important;padding:4px 10px!important;border-left:5px solid var(--ntm-ink);border-bottom:1px solid var(--ntm-line);background:none!important;color:#222!important;height:auto!important;line-height:1.5!important;text-indent:0!important}
+#l_category>h2.ntm-h{margin-top:0!important}
+/* 分類別バナー */
+.ntm-cb a{display:flex;align-items:center;height:44px;margin:0 0 5px;border-radius:4px;background:var(--ntm-dark);color:#fff!important;text-decoration:none!important;overflow:hidden;position:relative}
+.ntm-cb .ntm-ic{flex:0 0 26px;width:26px;height:26px;margin-left:10px;color:#fff;opacity:.9}
+.ntm-cb b{position:relative;font-size:15px;padding-left:10px;letter-spacing:.5px}
+.ntm-cb small{position:relative;font-size:10px;opacity:.75;margin-left:6px}
+.ntm-cb a:hover{filter:brightness(1.25)}
+/* 札 */
+.ntm-chips{display:flex;flex-wrap:wrap;gap:5px}
+.ntm-chips a{font-size:11.5px;padding:5px 9px;border:1px solid var(--ntm-ink);border-radius:14px;color:var(--ntm-ink)!important;text-decoration:none!important;background:#fff;line-height:1.3;white-space:nowrap}
+.ntm-chips a small{font-size:10px;color:var(--ntm-sub)}
+.ntm-chips a:hover{background:var(--ntm-ink);color:#fff!important}
+/* メーカー別 */
+.ntm-mk{display:block;border-radius:4px;background:var(--ntm-ink);color:#fff!important;padding:7px 10px;text-decoration:none!important}
+.ntm-mk b{font-size:15px;display:block}.ntm-mk span{font-size:10.5px;opacity:.85}
+/* その他 */
+ul.ntm-oth{list-style:none;margin:0;padding:0}
+ul.ntm-oth li a{display:block;font-size:12.5px;padding:5px 2px 5px 12px;border-bottom:1px dotted var(--ntm-line);color:#333!important;text-decoration:none!important;position:relative}
+ul.ntm-oth li a::before{content:"›";position:absolute;left:2px;color:var(--ntm-sub)}
+/* NT SINKER 4分割の1本 */
+.ntm-sk{border-radius:4px;background:#111;color:#fff;overflow:hidden;margin:6px 0}
+.ntm-sk-t{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;font:bold 14px/1 sans-serif}
+.ntm-sk-t b{background:#fff;color:#111;padding:1px 4px;font-size:11px;margin-right:4px}
+.ntm-sk-t small{font-size:10px;font-weight:normal;opacity:.8}
+.ntm-sk-q{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #333}
+.ntm-sk-q a{height:56px;background-color:#000;background-repeat:no-repeat;background-size:auto 200%;background-position:left 50%;display:flex;align-items:flex-end;justify-content:center;color:#fff!important;font:bold 11.5px sans-serif;padding-bottom:4px;border-left:1px solid #333;text-shadow:0 1px 2px #000;text-decoration:none!important}
+.ntm-sk-q a:first-child{border-left:0}
+.ntm-sk-q a:hover{filter:brightness(1.3)}
+/* トップ：取扱ジャンル（v0.2.0 高さ半分・アイコン・1行の自動横スクロール） */
+.ntm-lineup{margin:20px 0;padding:12px 14px 12px;border-top:2px solid #111;border-bottom:2px solid #111;background:#f6f6f4}
+.ntm-lh{display:flex;align-items:baseline;gap:12px;margin:0 0 9px}
+.ntm-lineup h2{margin:0;font-size:19px;letter-spacing:1px;background:none;border:0;padding:0;color:#111}
+.ntm-lh p{margin:0;font-size:12px;color:var(--ntm-sub)}
+.ntm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ntm-tile{display:flex;align-items:center;gap:8px;height:46px;padding:0 8px;background:#fff;border:1px solid var(--ntm-line);border-radius:6px;text-decoration:none!important;color:#111!important;box-sizing:border-box;min-width:0}
+.ntm-tile .ntm-ic{flex:0 0 30px;width:30px;height:30px;color:var(--ntm-ink)}
+.ntm-tile span{display:block;min-width:0;white-space:nowrap;line-height:1.2}
+.ntm-tile b{font-size:13.5px;display:block}.ntm-tile i{font-style:normal;font-size:10.5px;color:var(--ntm-sub);display:block}
+.ntm-tile.ntm-all{background:#111;color:#fff!important;justify-content:center;gap:6px;border-color:#111;white-space:nowrap}
+.ntm-tile.ntm-all b{font-size:19px}.ntm-tile.ntm-all i{color:#ddd;font-size:11.5px}
+.ntm-tile:hover{border-color:var(--ntm-ink);background:#eef1ef}.ntm-tile.ntm-all:hover{background:#333}
+.ntm-mqr{display:flex;align-items:center;gap:10px;margin-top:9px}
+.ntm-mqr h3{flex:0 0 auto;margin:0;font-size:12.5px;background:none;border:0;padding:0;white-space:nowrap}
+.ntm-mq{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ntm-mq::-webkit-scrollbar{display:none}
+.ntm-mq-t{display:flex;width:max-content}
+.ntm-mq .ntm-chips{flex-wrap:nowrap;padding-right:5px}
+.ntm-mq-more{flex:0 0 auto;font-size:11.5px;color:var(--ntm-ink)!important;white-space:nowrap}
+/* 最近チェックした商品：右ペイン（1400px 以上、JS が #ntm-recent に移す） */
+#ntm-recent{display:none}
+@media (min-width:1400px){
+ #ntm-recent{display:block;position:absolute;top:101px;left:calc(50% + 492px);width:168px;z-index:5}
+ #ntm-recent h2{font-size:14px!important;margin:0 0 8px!important;padding:4px 8px!important;border-left:5px solid var(--ntm-ink);border-bottom:1px solid var(--ntm-line);background:none!important;height:auto!important;text-indent:0!important;color:#222!important}
+ #ntm-recent ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+ #ntm-recent li a{display:block;text-decoration:none;color:#333!important;font-size:10.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ #ntm-recent li img{width:100%;height:140px;object-fit:contain;border:1px solid #eee;border-radius:4px;background:#fff;display:block;margin-bottom:3px}
+ #ntm-recent li.ntm-hide{display:none}
+}
+/* v0.2.3 商品オプションのプルダウン：左にそろえて欄の幅いっぱいに（中央寄せ・幅ばらばら・右へのはみ出しを直す。NT 12/04 商品238） */
+#itemInfo .M_option,#itemInfo .makeshop-option-wrap{text-align:left!important}
+#itemInfo .makeshop-option-select-wrap{display:block}
+#itemInfo select{display:block;width:100%!important;max-width:100%!important;box-sizing:border-box;margin:2px 0 8px;text-align:left}
+/* ===== スマホ・タブレット（959px 以下） ===== */
+/* トップのお知らせ：1件を1行に（日付は折り返さず、題名は入りきらない分を「…」に。v0.2.5 NT 12/05） */
+#r_news table{table-layout:fixed;width:100%!important}
+#r_news td.woong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+#r_news td.woong:first-child{width:7.6em!important;font-size:.92em}
+/* お知らせ一覧のページ送り：横並び・押しやすい大きさ・今のページを塗る（v0.2.6 NT 12/05） */
+ul.pagination{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none!important;padding:0!important;margin:20px 0!important}
+ul.pagination li{display:block!important;margin:0!important;padding:0!important;list-style:none!important}
+ul.pagination a{display:flex!important;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 8px;box-sizing:border-box;border:1px solid #c9d1cb;border-radius:6px;background:#fff;color:var(--ntm-ink)!important;font-weight:700;font-size:15px;text-decoration:none!important}
+ul.pagination a.active{background:var(--ntm-ink);border-color:var(--ntm-ink);color:#fff!important}
+/* 検索結果・カテゴリーのページ送り（M_pager）も同じ形にし、スマホで1行に収める（v0.2.7 NT 12/05） */
+ul.M_pager{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px!important;list-style:none!important;padding:0!important;margin:20px 0!important}
+ul.M_pager li{display:flex!important;align-items:center;justify-content:center;float:none!important;width:auto!important;min-width:40px;height:40px;margin:0!important;padding:0!important;box-sizing:border-box;border:1px solid #c9d1cb!important;border-radius:6px!important;background:#fff!important;color:var(--ntm-ink)!important;font-weight:700;font-size:15px!important;line-height:1!important;list-style:none!important}
+ul.M_pager li:not(:has(a)){background:var(--ntm-ink)!important;border-color:var(--ntm-ink)!important;color:#fff!important;padding:0 8px!important}
+ul.M_pager li a{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:100%!important;min-width:0!important;padding:0 8px!important;margin:0!important;box-sizing:border-box;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--ntm-ink)!important;font-size:15px!important;line-height:1!important;text-decoration:none!important}
+@media (max-width:959px){
+ html,body{min-width:0!important;width:auto!important;overflow-x:clip}
+ #wrap,#wrapper,#headerWrap,#header,#footerWrap,#footer{width:auto!important;max-width:none!important;min-width:0!important}
+ #wrapper{padding:0 12px!important;margin:0!important;box-sizing:border-box}
+ #wrapper>#leftContents,#wrapper>.rightContents{float:none!important;width:auto!important;margin:0!important}
+ #top.rightContents,#wrapper>.rightContents{padding-top:10px}
+ .fixed-line-banner{display:none!important}
+ /* ヘッダー：☰・ロゴ・かごの1段（今の2段の grid を上書き） */
+ html body #headerWrap{position:sticky;top:0;z-index:950}
+ html body #header{display:grid!important;grid-template-columns:38px 1fr auto!important;grid-template-rows:auto!important;grid-template-areas:"bur logo cart"!important;column-gap:10px!important;padding:8px 12px!important;min-height:0!important}
+ html body #header #gNav,html body #header #subNav>li,html body #header #M_headBasketIn,html body #header #rm-hline{display:none!important}
+ html body #header #h_logo::after{display:none!important}
+ html body #header #h_logo>a{grid-area:logo!important;width:auto!important;align-self:center!important;min-width:0}
+ html body #header #h_logo img{width:auto!important;max-width:100%!important;max-height:30px!important}
+ html body #header #M_basketClosedBox{grid-area:cart!important;margin:0!important;justify-self:end!important}
+ html body #header #cart #M_basketClosedBox #M_basket{height:34px!important;width:auto!important;padding:0 10px!important;white-space:nowrap}
+ .ntm-burger{grid-area:bur;display:flex!important;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.6);border-radius:6px;color:#fff;font-size:20px;background:none;cursor:pointer}
+ /* 左の列は引き出し（☰ で開く） */
+ #leftContents{position:fixed!important;top:0;left:0;bottom:0;width:84vw!important;max-width:340px;background:#fff;z-index:1000;overflow-y:auto;padding:14px 14px 80px!important;box-sizing:border-box;transform:translateX(-105%);transition:transform .2s;box-shadow:2px 0 12px rgba(0,0,0,.25)}
+ body.ntm-open #leftContents{transform:none}
+ .ntm-veil{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:999}
+ body.ntm-open .ntm-veil{display:block}
+ /* 本文 */
+ #top img,#wrapper img{max-width:100%;height:auto}
+ #ntm-bf-top img{border-radius:4px}
+ .ntm-grid{grid-template-columns:repeat(3,1fr);gap:5px}
+ .ntm-tile{height:42px;padding:0 6px;gap:5px}.ntm-tile .ntm-ic{flex-basis:24px;width:24px;height:24px}.ntm-tile b{font-size:12.5px}.ntm-tile i{font-size:10px}
+ .ntm-lineup{margin:16px -12px;padding:12px 12px;border-left:0;border-right:0}
+ .ntm-lh{display:block}.ntm-lh p{font-size:11px}
+ .ntm-mqr{flex-wrap:wrap;gap:4px 8px}.ntm-mqr h3{flex-basis:auto}.ntm-mq{flex-basis:100%;order:3}
+ /* 商品の並びは2列 */
+ ul.M_itemList{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:auto!important}
+ ul.M_itemList>li{width:auto!important;float:none!important;margin:0!important;height:auto!important}
+ /* 最近チェックした商品：本文下の横すべり（JS が #ntm-recent-sp に移す） */
+ #ntm-recent-sp{margin:18px 0}
+ #ntm-recent-sp h2{font-size:16px;border-left:5px solid var(--ntm-ink);padding-left:8px;margin:0 0 8px;background:none}
+ #ntm-recent-sp ul{display:flex;gap:8px;overflow-x:auto;list-style:none;margin:0;padding:0 0 6px}
+ #ntm-recent-sp li{flex:0 0 110px}
+ #ntm-recent-sp li a{font-size:11px;color:#333;text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ #ntm-recent-sp li img{width:110px;height:110px;object-fit:contain;border:1px solid #eee;border-radius:4px;display:block;margin-bottom:3px}
+ /* 下のナビ */
+ .ntm-bnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;z-index:900;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+ .ntm-bnav a{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#333!important;text-decoration:none!important;gap:2px}
+ .ntm-bnav i{font-size:18px;font-style:normal}
+ body{padding-bottom:58px}
+ #footer{padding:12px!important}
+ #footer .rm-maker ul{columns:2!important}
+ #f_nav,#f_info{float:none!important;width:auto!important}
+ /* 表は横にすべらせる */
+ #wrapper table{max-width:100%}
+ .rm-sns{overflow-x:auto;white-space:nowrap}
+}
+.ntm-burger,.ntm-bnav,.ntm-tok{display:none}
+@media (max-width:959px){
+ .ntm-tok{display:block;margin:16px 0 0}
+ .ntm-tok h2,.ntm-lineup h2{font-size:18px;border-left:5px solid var(--ntm-ink);padding-left:8px!important;margin:0 0 8px}
+ .ntm-tok-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .ntm-tok-g img{width:100%;height:auto;display:block;border-radius:4px}
+ .ntm-tok .ntm-sk-q a{height:62px;font-size:13px}
+ .ntm-tok-ev{display:block;background:var(--ntm-ink);color:#fff!important;border-radius:4px;padding:8px 12px;text-decoration:none!important}
+ .ntm-tok-ev b{letter-spacing:2px;margin-right:8px}.ntm-tok-ev span{font-size:11px}
+ #oc-plugin-line-icon{bottom:70px!important;transform:scale(.7);transform-origin:right bottom}
+ .ntm-tile.ntm-all{grid-column:1/-1}
+ /* トップの新着・おすすめ・特選商品は横すべり（ページを短く） */
+ .rm-hs ul.M_itemList{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:none!important;padding-bottom:6px!important}
+ .rm-hs ul.M_itemList>li{flex:0 0 42%!important;scroll-snap-align:start}
+ ul.M_itemList>li img{max-height:180px;width:auto!important;margin:0 auto;display:block}
+ #leftContents img{max-width:100%!important;height:auto!important}
+ /* 商品ページの在庫表：スマホは1行を1枚のカードに（v0.2.4。表のままだと商品名の列が1文字幅につぶれ、カートボタンが切れていた） */
+ table.ntm-stock-table,table.ntm-stock-table tbody{display:block!important;width:100%!important}
+ table.ntm-stock-table thead{display:none!important}
+ table.ntm-stock-table tr{display:grid!important;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"ph nm nm" "ph pr q" "ph ca ca";column-gap:10px;row-gap:2px;padding:8px 0;border-bottom:1px solid #d0d6d1;align-items:center}
+ table.ntm-stock-table tr>td{display:block;border:0!important;padding:0!important;width:auto!important;min-width:0;background:transparent!important;text-align:left!important}
+ table.ntm-stock-table tr.is-soldout{background:#fafafa}
+ table.ntm-stock-table tr.is-picked,table.ntm-stock-table tr.ntm-incart{background:#e3f0e5}
+ table.ntm-stock-table tr>td:nth-child(1){grid-area:ph;align-self:start}
+ table.ntm-stock-table tr>td:nth-child(2){grid-area:nm;word-break:normal;overflow-wrap:anywhere}
+ table.ntm-stock-table tr>td:nth-child(3){grid-area:pr}
+ table.ntm-stock-table tr>td:nth-child(4){grid-area:q;text-align:right!important;white-space:nowrap}
+ table.ntm-stock-table tr>td:nth-child(5){grid-area:ca}
+ table.ntm-stock-table tr>td:nth-child(5):empty{display:none}
+ table.ntm-stock-table tr>td:only-child{grid-column:1/-1;grid-row:auto}
+ table.ntm-stock-table td:nth-child(1) img,table.ntm-stock-table .ntm-w-img{width:64px!important;height:64px!important;object-fit:contain}
+ table.ntm-stock-table td em{display:block;font-size:11px}
+ table.ntm-stock-table .zcart,table.ntm-stock-table td:nth-child(5) a,table.ntm-stock-table td:nth-child(5) button{display:flex;justify-content:center;align-items:center;gap:4px;width:100%;box-sizing:border-box;white-space:nowrap}
+ /* 説明文の表は画面幅に収める（v0.2.4） */
+ #wrapper table:not(.ntm-stock-table){max-width:100%!important;margin-left:0!important;margin-right:0!important}
+ #wrapper .table{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;max-width:100%}
+ /* ページ送りはスマホで少し小さくして1行に（v0.2.7） */
+ ul.M_pager,ul.pagination{gap:4px!important}
+ ul.M_pager li{min-width:34px;height:38px;font-size:14px!important}
+ ul.M_pager li a,ul.M_pager li:not(:has(a)){padding:0 6px!important;font-size:14px!important}
+ ul.pagination a{min-width:38px;height:38px;font-size:14px}
+ /* お知らせ一覧：日付の列を詰め、題名を広く。日付は灰色の小さめ、題名は行間を広めに（v0.2.6 NT 12/05） */
+ dl.information-list{display:grid!important;grid-template-columns:6.4em minmax(0,1fr);column-gap:10px;align-items:baseline;padding:12px 0!important;margin:0!important}
+ dl.information-list .information-label,dl.information-list .information-contents{border:0!important}
+ dl.information-list .information-label{width:auto!important;min-width:0!important;margin:0!important;padding:0!important;font-size:13px;font-weight:700;color:#6b746e;white-space:nowrap}
+ dl.information-list .information-contents{width:auto!important;margin:0!important;padding:0!important;font-size:15px;line-height:1.6}
+ /* LINE クーポンのボタンは下のナビより上に（v0.2.4） */
+ html body #oc-plugin-wrapper{bottom:calc(58px + env(safe-area-inset-bottom))!important;right:6px!important}
+ /* ヘッダーの電話番号はスマホでは出さない（お知らせページで縦書きの大きな空白になっていた。v0.2.5 NT 12/05） */
+ #header #telnum{display:none!important}
+ /* 特選：LOONGZE を幅いっぱいで大きく、SURPPA と NT SINKER は下に半分ずつ（v0.2.5 NT 12/05） */
+ .ntm-tok-big{display:block;margin:0 0 6px}.ntm-tok-big img{width:100%;height:auto;display:block;border-radius:4px}
+ .ntm-tok-g .ntm-skb{margin:0}.ntm-tok-g .ntm-skb img{border-radius:4px}
+ .ntm-tok-ev{margin-top:6px}
+
+ #wrapper .rightContents{min-width:0;overflow-wrap:anywhere}
+ /* v0.2.2 商品ページ：写真と購入欄を縦に並べる（ユーザーCSSの #itemInfo 420px・右寄せで左にはみ出していた） */
+ #item #itemImg,#item #itemInfo{float:none!important;width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+ #item #itemImg img{max-width:100%!important;height:auto!important}
+ #wrapper iframe,#wrapper video,#wrapper embed{max-width:100%!important}
+ #wrapper pre{white-space:pre-wrap}
+}
+/* NT SINKER まとめページ */
+.ntm-nts h1{font-size:24px;margin:6px 0 10px;line-height:1.3}.ntm-nts h1 small{display:block;font-size:13px;color:var(--ntm-sub);font-weight:normal}
+.ntm-bc{font-size:11px;color:var(--ntm-sub)}.ntm-bc a{color:var(--ntm-sub)}
+.ntm-nts-hero{width:100%;height:auto;display:block;border-radius:6px}
+.ntm-nts-lead{font-size:13.5px;line-height:1.8;margin:12px 0 16px}
+.ntm-nts-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ntm-nts-card{display:flex;flex-direction:column;border:1px solid var(--ntm-line);border-radius:6px;overflow:hidden;color:#222!important;text-decoration:none!important;background:#fff}
+.ntm-nts-card img{width:100%;height:auto;display:block}
+.ntm-nts-card h2{font-size:16px;margin:8px 10px 4px;border:0;background:none;padding:0}
+.ntm-nts-card p{font-size:12px;line-height:1.6;margin:0 10px 6px;color:#444}
+.ntm-nts-card ul{margin:0 10px 8px;padding-left:16px;font-size:11.5px;color:var(--ntm-sub)}
+.ntm-nts-card span{margin-top:auto;background:var(--ntm-ink);color:#fff;text-align:center;font-size:12.5px;font-weight:bold;padding:7px}
+.ntm-nts-card:hover{border-color:var(--ntm-ink)}
+.ntm-nts-h{font-size:17px;margin:22px 0 8px;padding:3px 10px;border-left:5px solid var(--ntm-ink);border-bottom:1px solid var(--ntm-line);background:none}
+.ntm-nts-tw{overflow-x:auto}
+.ntm-nts-t{border-collapse:collapse;width:100%;min-width:520px;font-size:12.5px}
+.ntm-nts-t th,.ntm-nts-t td{border:1px solid var(--ntm-line);padding:6px 8px;text-align:center}
+.ntm-nts-t thead th{background:var(--ntm-ink);color:#fff}.ntm-nts-t tbody th{background:#f3f4f3;text-align:left;white-space:nowrap}
+.ntm-nts-note{font-size:11.5px;color:var(--ntm-sub);line-height:1.7}
+.ntm-nts p{font-size:13px;line-height:1.8}
+.ntm-nts-more a{font-weight:bold}
+@media (max-width:959px){.ntm-nts-cards{grid-template-columns:1fr 1fr}.ntm-nts h1{font-size:20px}}
+.ntm-skb{display:block;margin:6px 0}.ntm-skb img{display:block;width:100%;height:auto;max-width:100%}
+</style>
