@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "note": "Webショップ（s.ntus.info）トップの「入荷情報」に載せる一覧。新しいものを上に追加する。type: 新商品 / 新色 / 再入荷 / 近日入荷予定（近日入荷予定は日付なし・自動で消えない。入荷したら type と date を直す）",
+  "settings": {
+    "mode": "basic",
+    "max_items": 8,
+    "keep_days": 60,
+    "list_url": ""
+  },
+  "items": [
+    {
+      "type": "近日入荷予定",
+      "maker": "ジジジジジ",
+      "title": "フクロウ（梟）17g",
+      "title_en": "JijijiJiji Fukurou 17g",
+      "copy": "新サイズ。アカキン／グリーンゴールド／ゼンメ／ハラグロチャート／ブルーバック",
+      "image": "https://makeshop-multi-images.akamaized.net/ntus/shopimages/67/03/11_000000000367.jpg",
+      "url": "https://s.ntus.info/view/item/000000000367"
+    },
+    {
+      "type": "近日入荷予定",
+      "maker": "ジジジジジ",
+      "title": "フクロウ（梟）14g",
+      "title_en": "JijijiJiji Fukurou 14g",
+      "copy": "新色 ノムシュンRespect／ハラグロチャート",
+      "image": "https://makeshop-multi-images.akamaized.net/ntus/shopimages/42/02/11_000000000242.jpg",
+      "url": "https://s.ntus.info/view/item/000000000242"
+    }
+  ]
+}
