@@ -1,6 +1,6 @@
 {
  "version": "0.4.0",
- "generated": "2026-12-30 11:30 JST",
+ "generated": "2026-12-30 11:41 JST",
  "products": 356,
  "mode": "new",
  "groups": {
@@ -418,6 +418,11 @@
    "count": 15
   },
   {
+   "name": "SILVERWOLF",
+   "url": "https://s.ntus.info/shop/shopbrand.html?search=SILVERWOLF",
+   "count": 10
+  },
+  {
    "name": "Megabass",
    "url": "https://s.ntus.info/shop/shopbrand.html?search=Megabass",
    "count": 9
@@ -425,11 +430,6 @@
   {
    "name": "NOIKE",
    "url": "https://s.ntus.info/shop/shopbrand.html?search=NOIKE",
-   "count": 9
-  },
-  {
-   "name": "SILVERWOLF",
-   "url": "https://s.ntus.info/shop/shopbrand.html?search=SILVERWOLF",
    "count": 9
   },
   {
