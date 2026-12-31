@@ -1,7 +1,7 @@
 {
  "version": "0.4.0",
- "generated": "2026-12-30 11:41 JST",
- "products": 356,
+ "generated": "2027-01-01 00:11 JST",
+ "products": 357,
  "mode": "new",
  "groups": {
   "loongze": {
@@ -780,6 +780,13 @@
  ],
  "new": [
   {
+   "name": "【初売り・在庫限り】Loongze Airlite B100/101 DBC-1 オイル・グリス付き",
+   "url": "https://s.ntus.info/shopdetail/000000000431/",
+   "price": 49800,
+   "image": "https://makeshop-multi-images.akamaized.net/ntus/itemimages/000000000431_EG9TksZ.jpg",
+   "created": "2026-12-30"
+  },
+  {
    "name": "【B級品】液漏れワーム 訳あり特価（全品2割引）",
    "url": "https://s.ntus.info/shopdetail/000000000430/",
    "price": 549,
@@ -854,13 +861,6 @@
    "url": "https://s.ntus.info/shopdetail/000000000420/",
    "price": 1023,
    "image": "https://makeshop-multi-images.akamaized.net/ntus/itemimages/000000000420_7mSW9hn.jpg",
-   "created": "2026-11-12"
-  },
-  {
-   "name": "BOTTOMUP Kunnery (ボトムアップ クネリー) 3.6",
-   "url": "https://s.ntus.info/shopdetail/000000000419/",
-   "price": 748,
-   "image": "https://makeshop-multi-images.akamaized.net/ntus/itemimages/000000000419_xMxfnHy.jpg",
    "created": "2026-11-12"
   }
  ]
